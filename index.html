@@ -726,5 +726,19 @@
       });
     })();
   </script>
+<script>
+  // כשהדף מוצג בתוך המסגרת באתר: לחיצה על קישור מבקשת מהדף העוטף לפתוח אותו בחלון המלא
+  (function () {
+    if (window.top === window.self) return;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.href;
+      if (!/^(https:\/\/(www\.)?abrahamson\.co\.il\/|tel:)/.test(href)) return;
+      e.preventDefault();
+      window.parent.postMessage({ abrahamsonGo: href }, '*');
+    }, true);
+  })();
+</script>
 </body>
 </html>
